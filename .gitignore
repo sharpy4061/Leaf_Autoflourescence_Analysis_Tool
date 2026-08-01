@@ -1,0 +1,16 @@
+# Whitelist approach: ignore everything, then re-allow only the code and docs.
+# Done this way round on purpose — the working folder holds several hundred MB
+# of microscopy datasets ("26.5 calibration images", "29.7 images", "capucine
+# images", …) plus the results each run generates. A blacklist would need
+# updating every time a new imaging session is added; this cannot leak one.
+*
+
+# ── Source and documentation ──────────────────────────────────────────────────
+!.gitignore
+!README.md
+!*.py
+
+# ── Never commit, even if a rule above would match ────────────────────────────
+.DS_Store
+__pycache__/
+*.pyc
